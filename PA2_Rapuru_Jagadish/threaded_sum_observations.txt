@@ -1,0 +1,13 @@
+a) Execution time of the program varies with the number count in the array. Larger arrays take more time to process, and also the speed depends on the number of threads we choose to use, such as 1, 2, 4, 8, or 16. More threads are capable of making the program execute faster by utilizing parallelism, meaning doing many tasks simultaneously. But this could become an atrocity if too many threads are used, which may slow things down due to extra work in managing those threads. 
+
+
+
+b) What we are seeing makes sense. For a while, more threads can improve the speed since there is more parallelism. But beyond a certain point, managing all of those threads uses up more resources than the extra parallelism saves. Also, larger arrays obviously take more time to process since there is more data to manipulate, even with parallelism. 
+
+
+
+c) Within my program, I used a special tool called a mutex that made sure at any given time only one thread could change the variable totalSum. This is very important to keep the data intact and prevent problems-even when working parallel. It is good practice to use this mutex in setting the value of totalSum to avoid thread interference, which might occur in parallel processing. 
+
+
+
+EXTRA) If we allowed all threads to concurrently update the value of totalSum without any thread safety, or full-parallel execution of threads, then most likely we would get incorrect results, since the threads might interfere with each other's updates if all update the same thing at once. A mutex here will ensure that only one thread can update the totalSum at any instant in time, hence maintaining order under parallel execution. 
